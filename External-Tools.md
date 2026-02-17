@@ -25,4 +25,4 @@ pip install -e ".[dev]"
 caspoon /data/binary
 ```
 
-Disclosure: file security issues via GitHub Issues (label `security`) or follow repository SECURITY.md if present.
+Disclosure: file security issues via GitHub Issues (label `security`).
