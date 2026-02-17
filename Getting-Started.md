@@ -1,15 +1,6 @@
 # Quick Start — Evaluator-focused 🧭
 
 Goal: get a working analysis environment and run a quick artefact check.
-
-```mermaid
-flowchart TB
-  Clone[Clone repository] --> Install[Install dependencies]
-  Install --> Build[Install package]
-  Build --> Run[Run CLI or TUI]
-  Run --> Test[Run quick tests / captures]
-```
-
 Steps:
 
 1. Clone
