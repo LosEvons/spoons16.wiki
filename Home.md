@@ -1,13 +1,15 @@
-# spoons16 — Quick Reference
+# Caspoon (spoons16) — Quick Reference 🔍
 
-Concise, professional quick-reference for evaluators and contributors.
+Caspoon — modular, defensive binary analysis toolkit (CLI & TUI).
 
-Pages:
-- Getting-Started.md — minimal reproducible setup and quick evaluation steps.
-- Installation.md — platform-specific install commands and container build.
-- Command-Reference.md — CLI commands, flags, examples.
-- Output-Format.md — output fields and JSON example.
-- Analysis-Features.md — feature index, attack surface, and audit checklist.
-- External-Tools.md — recommended scanners, CI, and disclosure guidance.
+Navigation
 
-How to use: Open the page you need and execute the commands shown; prefer machine-readable output (use --json) when available.
+- 🧭 Getting started — [Getting-Started.md](Getting-Started.md)
+- ⚙️ Installation — [Installation.md](Installation.md)
+- 🏷️ Command reference — [Command-Reference.md](Command-Reference.md)
+- 🧾 Output format — [Output-Format.md](Output-Format.md)
+- 🔎 Analysis & features — [Analysis-Features.md](Analysis-Features.md)
+- �� External tools — [External-Tools.md](External-Tools.md)
+- 📘 Upstream docs — [Repository README](https://github.com/LosEvons/spoons16#readme) • [Quick Reference](https://github.com/LosEvons/spoons16/QUICK_REFERENCE.md)
+
+Use the linked pages for commands, formats, and quick inspection notes. When automating, prefer machine-readable output.

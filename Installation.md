@@ -1,37 +1,51 @@
-# Installation — platform commands
+# Installation — Prerequisites & optional tools ⚙️
 
-Install required tools and runtimes.
+Requirements
 
-Debian / Ubuntu:
+- Python 3.10+
+- pip, virtualenv
+- Git
+
+Quick install examples
+
+Debian / Ubuntu
 
 ```
 sudo apt update
-sudo apt install -y git curl build-essential nodejs npm docker.io
+sudo apt install -y git python3.10 python3.10-venv python3-pip build-essential
 ```
 
-macOS (Homebrew):
+macOS (Homebrew)
 
 ```
 brew update
-brew install git node docker
+brew install git python3
 ```
 
-Windows (Chocolatey):
+Windows (Chocolatey)
 
 ```
-choco install -y git nodejs-lts docker-desktop
+choco install -y git python
 ```
 
-Language runtimes:
-- Node: npm install
-- Python: pip install -r requirements.txt
-- Go: go mod download
-
-Container build and run:
+Project install
 
 ```
-docker build -t spoons16:eval .
-docker run --rm -it -p 8080:8080 spoons16:eval
+cd spoons16/caspoon
+python -m venv .venv
+# Linux / macOS
+source .venv/bin/activate
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+
+pip install -e ".[dev]"
 ```
 
-Notes: Install dependency scanners and run them against the built artifacts during evaluation.
+Optional external tools (enable deeper analysis)
+
+- radare2 (r2) — advanced disassembly and analysis
+- checksec — quick ELF/PE protection checks
+- file, strings, binutils — basic binary inspection
+- r2pipe — Python bindings for radare2 (installed via pip)
+
+Tip: install optional tools in your analysis VM/container if you need richer results; Caspoon degrades gracefully when external tools are not present.

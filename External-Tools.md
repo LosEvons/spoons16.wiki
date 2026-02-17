@@ -1,29 +1,28 @@
-# External Tools — scanners, CI, and disclosure
+# External Tools — recommended for end users 🧰
 
-Short examples of external tools and how to run them.
+Essential (for richer analysis):
 
-CI and local runners:
-- Inspect workflows: .github/workflows/*
-- Run locally: act -P ubuntu-latest=nektos/act-environments-ubuntu:18.04 -j <job>
+- radare2 — deep disassembly and interactive analysis (install via package manager)
+- checksec — quick checks for PIE/NX/RELRO/canary
+- file, strings, binutils — basic binary metadata and string extraction
+- Docker / VM — isolate analysis of untrusted binaries
 
-Dependency and vulnerability scanners:
-- npm audit
-- snyk test
-- pip-audit -r requirements.txt
+Developer / audit tools (optional):
 
-Static analysis and security linters:
-- ESLint: npm run lint
-- gosec: gosec ./...
-- bandit: bandit -r .
+- pip-audit — dependency vulnerability checks
+- bandit — Python static security scanner
+- trivy — container image scanner (if using Docker)
 
-Container scanning and hardening:
-- trivy image <image>
+Examples
 
-Secret scanning and git hygiene:
-- git-secrets --scan
-- truffleHog <repo>
+```
+# install r2 and checksec on Debian/Ubuntu
+sudo apt install -y radare2 checksec file binutils
 
-Fuzzing and dynamic testing:
-- Run fuzz harnesses under tests/fuzz or use AFL/libFuzzer as applicable.
+# basic container isolation example
+docker run --rm -it -v "$(pwd)":/data python:3.10 bash
+pip install -e ".[dev]"
+caspoon /data/binary
+```
 
-Disclosure: open an issue labelled "security" or follow SECURITY.md / maintainers' contact details in the repository.
+Disclosure: file security issues via GitHub Issues (label `security`) or follow repository SECURITY.md if present.

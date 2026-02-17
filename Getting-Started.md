@@ -1,39 +1,52 @@
-# Getting Started — Minimal setup for evaluation
+# Quick Start — Evaluator-focused 🧭
 
-Purpose: Minimal reproducible steps to spin up the project for quick security evaluation.
+Goal: get a working analysis environment and run a quick artefact check.
 
-Quick steps:
-1. Clone repository:
-
-```
-git clone <repo-url>
-cd <repo-dir>
-```
-
-2. Install dependencies (see Installation.md for platform details):
-
-```
-# Node
-npm install
-# Python
-pip install -r requirements.txt
-# Go
-go mod download
+```mermaid
+flowchart TB
+  Clone[Clone repository] --> Install[Install dependencies]
+  Install --> Build[Install package]
+  Build --> Run[Run CLI or TUI]
+  Run --> Test[Run quick tests / captures]
 ```
 
-3. Build and run:
+Steps:
+
+1. Clone
 
 ```
-npm run build
-npm start
-# or: ./bin/<tool> --help
+# clone repository and enter the caspoon package
+git clone https://github.com/LosEvons/spoons16.git
+cd spoons16/caspoon
 ```
 
-4. Tests and evaluation:
+2. Install (recommended: virtual environment)
 
 ```
-npm test
-# Run key CLI flows and exercise API endpoints; capture logs and network traffic.
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+pip install -e ".[dev]"
 ```
 
-Notes: Run inside a container or VM for isolation and artifact capture.
+3. Quick run
+
+```
+# CLI (JSON output)
+caspoon /bin/ls > report.json
+
+# TUI
+caspoon --ui /path/to/binary
+```
+
+4. Basic tests
+
+```
+pytest -m "not slow"
+```
+
+Notes: perform analysis in an isolated VM/container and capture logs and outputs for triage.

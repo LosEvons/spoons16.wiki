@@ -1,21 +1,55 @@
-# Analysis & Features — index and audit checklist
+# Analysis & Features — concise index and audit checklist 🔎
 
-Where to look: source folders (e.g., src/, cmd/, pkg/), tests/, scripts/, and .github/workflows/.
+Architecture (where to look)
 
-Feature index (what and how to inspect):
-- API endpoints — located in src/server or routes; run the service and exercise endpoints.
-- CLI surface — located in bin/ or cmd/; use --help and run commands.
-- Authentication & secrets handling — located in src/auth or config; review env var handling and token stores.
-- Persistence and file I/O — located in db/, migrations/, or persistence modules; review for unsafe paths.
-- Third-party integrations — integrations/ or adapters/; inspect outbound requests and retry logic.
+```mermaid
+graph LR
+  CLI[CLI / __main__] --> Runner[ReconRunner]
+  Runner --> Report[ExecutableReport]
+  Report --> FileInfo[FileInfo]
+  Report --> Protections[Protections]
+  Report --> Strings[Strings]
+  Report --> Imports[Imports]
+  Runner --> Backends[Backends / r2]
+  Backends --> Radare2[radare2]
+```
 
-Audit checklist (quick actions):
-- Dependency audit: npm audit, snyk test, pip-audit, or equivalent.
-- Static analysis: ESLint, go vet, gosec, bandit.
-- Secrets scan: git-secrets, truffleHog, or rg/rg-like searches for common keys.
-- Container scan: trivy image <image>
-- Fuzzing: run available fuzz harnesses or use libFuzzer/AFL against instrumented builds.
-- CI review: inspect .github/workflows for secrets exposure and test coverage.
-- Logging: verify redaction and rotation policy in configuration.
+Key features and source locations
 
-Use this page as an index to the relevant source locations and quick commands for each check.
+- Multi-backend analysis — caspoon/backends
+- Core orchestration (ReconRunner) — caspoon/core
+- Recon modules (file, strings, protections) — caspoon/recon
+- CLI / entrypoint — caspoon/__main__.py, caspoon/main.py
+- TUI — caspoon/ui (see TUI guide in docs)
+- Tests & quality — caspoon/tests, pyproject.toml, requirements-dev
+- Documentation — caspoon/docs (TUI guide, OVERVIEW, testing docs)
+
+Quick audit checklist (security researcher)
+
+1. Dependency review
+   - pip-audit or pipdeptree inside a venv
+2. Static analysis
+   - bandit / flake8 / mypy where relevant
+3. Backend review
+   - Inspect caspoon/backends for r2 integrations and external calls
+4. Input handling
+   - Review file parsing and any subprocess invocation paths
+5. CI & secrets
+   - Review .github/workflows for tokens, secrets, or over-privileged runners
+6. Runtime safety
+   - Run analysis in isolated VM/container; limit resources and timeouts
+
+Quick commands
+
+```
+# dependency audit
+pip install pip-audit && pip-audit
+
+# static scan
+pip install bandit && bandit -r caspoon
+
+# container scan (if using images)
+trivy image <image>
+```
+
+Where to start: open `caspoon/main.py` and `caspoon/core` to understand orchestration, then inspect `caspoon/recon` and `caspoon/backends` for data flow and external interactions.

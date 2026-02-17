@@ -1,35 +1,27 @@
-# Command Reference — CLI quick commands
+# Command Reference — CLI quick commands 🏷️
 
-One-line usage for common developer and evaluation tasks.
-
-Core commands:
+Run the primary commands below; use `--help` for full options.
 
 ```
-# Start local service
-npm start
+# Show CLI help
+caspoon --help
 
-# Build artifacts
-npm run build
+# Analyze a binary and output JSON
+caspoon /path/to/binary > report.json
 
-# Run tests
-npm test
-
-# Static linting
-npm run lint
-
-# Dependency audit
-npm run audit
-
-# Binary/help
-./bin/spoons16 --help
-
-# Scan (example)
-./bin/spoons16 scan --target <target> --json
+# Start interactive TUI (optional binary path)
+caspoon --ui [path]
 ```
 
-Common flags:
-- --json   — produce machine-readable output
-- --config <file> — specify config file
-- --verbose / --quiet — control verbosity
+Programmatic usage (example)
 
-CI: inspect .github/workflows for automated commands used in the pipeline.
+```python
+from caspoon.core.runner import ReconRunner
+runner = ReconRunner()
+report = runner.run('/path/to/binary')
+print(report.arch, report.protections)
+```
+
+Notes:
+- Default output is JSON for automation; use `--ui` for interactive exploration.
+- Consult `caspoon/docs/guides/tui-user-guide.md` for TUI controls and shortcuts.
