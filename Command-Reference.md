@@ -1,5 +1,9 @@
 Command Reference
 =================
 
-Lists CLI commands and examples.
-Search or scan to find the command and usage you need.
+This page: commands and one-line usage.
+How to use: find the command and run it.
+Examples:
+- start — Start app: npm start
+- build — Build app: npm run build
+- test  — Run tests: npm test

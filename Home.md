@@ -1,5 +1,5 @@
 Home
 ====
 
-This wiki is a quick-reference for the project.
-Use the linked pages to find specific commands and install steps.
+Index: Getting-Started, Installation, Command-Reference, Output-Format, Analysis-Features, External-Tools.
+Open the file you need and follow the one-line usage.

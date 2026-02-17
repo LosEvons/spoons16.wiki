@@ -1,5 +1,6 @@
 Analysis & Features
 ===================
 
-Short list of features and where to find them.
-Use this as an index to feature details.
+This page: feature list and how to invoke.
+How to use:
+- feature-name — usage: run the corresponding command or open the related file.

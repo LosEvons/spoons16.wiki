@@ -1,5 +1,8 @@
 Getting Started
 ===============
 
-This page lists the minimal steps to get started.
-Follow the numbered commands exactly to set up and run.
+This page: minimal setup steps.
+How to use:
+- Clone: git clone <repo-url>
+- Install: see Installation.md
+- Run: run the project's start command (example: npm start)

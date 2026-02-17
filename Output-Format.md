@@ -1,5 +1,7 @@
 Output Format
 =============
 
-Shows output fields and formats.
-Match output to fields when parsing results.
+This page: output fields and usage.
+How to use: parse the fields shown.
+Example (JSON):
+{ "field": "value", "status": "ok" }
