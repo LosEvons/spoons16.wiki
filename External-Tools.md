@@ -1,12 +1,29 @@
-External Tools
-==============
+# External Tools — scanners, CI, and disclosure
 
-What: External integrations and short examples to run scanners and CI locally.
+Short examples of external tools and how to run them.
 
-How to use:
-- GitHub Actions: view .github/workflows/* and run locally with act or run the included scripts.
-- Dependency scanners: npm audit, snyk test, pip-audit, or OSV queries.
-- Static analysis: gosec, bandit, ESLint, clang-tidy as appropriate for language.
-- Fuzzing: run available fuzz harnesses in tests/fuzz or use libFuzzer/AFL against instrumented builds.
+CI and local runners:
+- Inspect workflows: .github/workflows/*
+- Run locally: act -P ubuntu-latest=nektos/act-environments-ubuntu:18.04 -j <job>
 
-Disclosure: For security issues, open an issue labelled "security" or follow the repository's disclosure process if present.
+Dependency and vulnerability scanners:
+- npm audit
+- snyk test
+- pip-audit -r requirements.txt
+
+Static analysis and security linters:
+- ESLint: npm run lint
+- gosec: gosec ./...
+- bandit: bandit -r .
+
+Container scanning and hardening:
+- trivy image <image>
+
+Secret scanning and git hygiene:
+- git-secrets --scan
+- truffleHog <repo>
+
+Fuzzing and dynamic testing:
+- Run fuzz harnesses under tests/fuzz or use AFL/libFuzzer as applicable.
+
+Disclosure: open an issue labelled "security" or follow SECURITY.md / maintainers' contact details in the repository.

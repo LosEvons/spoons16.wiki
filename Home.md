@@ -1,14 +1,13 @@
-Home
-====
+# spoons16 — Quick Reference
 
-Quick-reference for security researchers evaluating this tool.
+Concise, professional quick-reference for evaluators and contributors.
 
-Contents:
-- Getting-Started.md — minimal reproducible steps to set up and run for evaluation.
+Pages:
+- Getting-Started.md — minimal reproducible setup and quick evaluation steps.
 - Installation.md — platform-specific install commands and container build.
-- Command-Reference.md — available CLI commands and one-line usage.
-- Output-Format.md — how to parse CLI output and JSON example.
-- Analysis-Features.md — features, attack surface, and audit hooks.
-- External-Tools.md — integrations, scanners, and how to run them.
+- Command-Reference.md — CLI commands, flags, examples.
+- Output-Format.md — output fields and JSON example.
+- Analysis-Features.md — feature index, attack surface, and audit checklist.
+- External-Tools.md — recommended scanners, CI, and disclosure guidance.
 
-How to use: Open the file for the area you need and execute the one-line commands shown.
+How to use: Open the page you need and execute the commands shown; prefer machine-readable output (use --json) when available.

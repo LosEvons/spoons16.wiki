@@ -1,14 +1,39 @@
-Getting Started
-===============
+# Getting Started — Minimal setup for evaluation
 
-What: Minimal steps to reproduce runtime for evaluation.
+Purpose: Minimal reproducible steps to spin up the project for quick security evaluation.
 
-How to use:
-- Clone: git clone <repo-url>
-- Checkout: cd <repo-dir>
-- Install deps: follow Installation.md
-- Build: run the build command from Command-Reference.md (e.g., npm run build)
-- Tests: run the test command from Command-Reference.md (e.g., npm test)
-- Quick eval: start the app and exercise key flows (CLI flags or API endpoints)
+Quick steps:
+1. Clone repository:
 
-Notes: Prefer running in an isolated environment (container or VM) and capture network traffic and logs.
+```
+git clone <repo-url>
+cd <repo-dir>
+```
+
+2. Install dependencies (see Installation.md for platform details):
+
+```
+# Node
+npm install
+# Python
+pip install -r requirements.txt
+# Go
+go mod download
+```
+
+3. Build and run:
+
+```
+npm run build
+npm start
+# or: ./bin/<tool> --help
+```
+
+4. Tests and evaluation:
+
+```
+npm test
+# Run key CLI flows and exercise API endpoints; capture logs and network traffic.
+```
+
+Notes: Run inside a container or VM for isolation and artifact capture.

@@ -1,14 +1,21 @@
-Analysis & Features
-===================
+# Analysis & Features — index and audit checklist
 
-What: Short index of features and where to inspect code for security review.
+Where to look: source folders (e.g., src/, cmd/, pkg/), tests/, scripts/, and .github/workflows/.
 
-How to use:
-- Feature list: see source folders (e.g., src/, cmd/, pkg/) for implementations.
-- Audit hooks: tests/, scripts/, and CI workflows expose test and analysis steps.
-- Attack surface: network endpoints, command-line flags, file I/O, and third-party integrations.
+Feature index (what and how to inspect):
+- API endpoints — located in src/server or routes; run the service and exercise endpoints.
+- CLI surface — located in bin/ or cmd/; use --help and run commands.
+- Authentication & secrets handling — located in src/auth or config; review env var handling and token stores.
+- Persistence and file I/O — located in db/, migrations/, or persistence modules; review for unsafe paths.
+- Third-party integrations — integrations/ or adapters/; inspect outbound requests and retry logic.
 
-Quick checks:
-- Run dependency audits (see Command-Reference.md)
-- Run static analysis and linters (see Command-Reference.md)
-- Inspect CI/CD workflows under .github/workflows
+Audit checklist (quick actions):
+- Dependency audit: npm audit, snyk test, pip-audit, or equivalent.
+- Static analysis: ESLint, go vet, gosec, bandit.
+- Secrets scan: git-secrets, truffleHog, or rg/rg-like searches for common keys.
+- Container scan: trivy image <image>
+- Fuzzing: run available fuzz harnesses or use libFuzzer/AFL against instrumented builds.
+- CI review: inspect .github/workflows for secrets exposure and test coverage.
+- Logging: verify redaction and rotation policy in configuration.
+
+Use this page as an index to the relevant source locations and quick commands for each check.

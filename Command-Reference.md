@@ -1,19 +1,35 @@
-Command Reference
-=================
+# Command Reference — CLI quick commands
 
-What: CLI commands used to build, run, test and audit.
+One-line usage for common developer and evaluation tasks.
 
-How to use: run the commands below (replace placeholders as needed).
+Core commands:
 
-Common commands:
-- start    — Start service locally: npm start
-- build    — Build artifacts: npm run build
-- test     — Run unit/integration tests: npm test
-- audit    — Dependency audit: npm audit || pip-audit || go list -m -u all
-- lint     — Static linters: npm run lint
-- scan     — Security scanners: see External-Tools.md for examples
+```
+# Start local service
+npm start
 
-Examples:
-- npm run build
-- npm test -- --watch
-- npm run audit
+# Build artifacts
+npm run build
+
+# Run tests
+npm test
+
+# Static linting
+npm run lint
+
+# Dependency audit
+npm run audit
+
+# Binary/help
+./bin/spoons16 --help
+
+# Scan (example)
+./bin/spoons16 scan --target <target> --json
+```
+
+Common flags:
+- --json   — produce machine-readable output
+- --config <file> — specify config file
+- --verbose / --quiet — control verbosity
+
+CI: inspect .github/workflows for automated commands used in the pipeline.
