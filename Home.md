@@ -5,7 +5,6 @@ Caspoon — modular, defensive binary analysis toolkit (CLI & TUI).
 Navigation
 
 - 🧭 Getting started — [Getting-Started.md](Getting-Started.md)
-- ⚙️ Installation — [Installation.md](Installation.md)
 - 🏷️ Command reference — [Command-Reference.md](Command-Reference.md)
 - 🧾 Output format — [Output-Format.md](Output-Format.md)
 - 🔎 Analysis & features — [Analysis-Features.md](Analysis-Features.md)
